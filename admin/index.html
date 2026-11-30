@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="/kena-web/admin/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kènã : envoyez vos colis à moto dans Ouagadougou.">
+  <meta name="theme-color" content="#EC4C3C">
+
+  <!-- Installation sur l'écran d'accueil (iPhone et Android) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kènã">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Kènã</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #FFFFFF; }
+    #chargement { position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; font-family: sans-serif;
+      color: #1F2A44; }
+    #chargement img { width: 96px; height: 96px; border-radius: 24px; }
+  </style>
+</head>
+<body>
+  <div id="chargement"><img src="icons/Icon-192.png" alt=""><div>Chargement…</div></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var c = document.getElementById('chargement'); if (c) c.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
